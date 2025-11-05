@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ carrera.titulo }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'inicio' %}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'ver_carreras' %}">Carreras</a></li>
+            <li class="breadcrumb-item active">{{ carrera.titulo }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary-custom text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="h4 mb-0">{{ carrera.titulo }}</h2>
+                        <span class="badge bg-light text-dark">{{ carrera.get_area_display }}</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-primary-custom">Descripción</h4>
+                    <p class="lead">{{ carrera.descripcion }}</p>
+                    
+                    <h4 class="text-primary-custom mt-4">Objetivo</h4>
+                    <p>{{ carrera.objetivo }}</p>
+                    
+                    <h4 class="text-primary-custom mt-4">Estructura</h4>
+                    <p>{{ carrera.estructura }}</p>
+                    
+                    <h4 class="text-primary-custom mt-4">Formación Profesional</h4>
+                    <p>{{ carrera.formacion_profesional }}</p>
+                </div>
+            </div>
+
+            <!-- Módulos -->
+            {% if modulos %}
+            <div class="card">
+                <div class="card-header bg-secondary-custom text-white">
+                    <h3 class="h5 mb-0">Módulos de la Carrera</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Orden</th>
+                                    <th>Módulo</th>
+                                    <th>Duración (horas)</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for modulo in modulos %}
+                                <tr>
+                                    <td>{{ modulo.orden }}</td>
+                                    <td><strong>{{ modulo.nombre_modulo }}</strong></td>
+                                    <td>{{ modulo.duracion_horas }}</td>
+                                    <td>{{ modulo.descripcion }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h4 class="h6 mb-0">Información de la Carrera</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Área:</strong>
+                        <span class="badge bg-primary">{{ carrera.get_area_display }}</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Estado:</strong>
+                        {% if carrera.activa %}
+                        <span class="badge bg-success">Activa</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Inactiva</span>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Actualizada:</strong>
+                        <br>{{ carrera.fecha_actualizacion|date:"d/m/Y H:i" }}
+                    </div>
+                    
+                    {% if carrera.plan_estudio_pdf %}
+                    <div class="d-grid gap-2">
+                        <a href="{{ carrera.plan_estudio_pdf.url }}" 
+                           class="btn btn-primary-custom" 
+                           target="_blank">
+                            <i class="fas fa-download"></i> Descargar Plan de Estudios
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="h6 mb-0">¿Interesado en esta carrera?</h4>
+                </div>
+                <div class="card-body">
+                    <p>Contáctanos para más información sobre esta carrera técnica.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'contacto' %}?carrera={{ carrera.id }}" 
+                           class="btn btn-outline-primary">
+                            <i class="fas fa-envelope"></i> Solicitar Información
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+            <div class="card mt-4">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="h6 mb-0">Acciones Administrativas</h4>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'actualizar_carrera' carrera.id %}" 
+                           class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i> Editar Carrera
+                        </a>
+                        <a href="{% url 'borrar_carrera' carrera.id %}" 
+                           class="btn btn-danger btn-sm">
+                            <i class="fas fa-trash"></i> Eliminar Carrera
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

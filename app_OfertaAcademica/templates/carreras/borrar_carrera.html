@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar {{ carrera.titulo }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h2 class="h4 mb-0"><i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación</h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h5 class="alert-heading">¡Precaución!</h5>
+                        <p class="mb-0">Estás a punto de eliminar la carrera:</p>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger">{{ carrera.titulo }}</h5>
+                            <p class="card-text"><strong>Área:</strong> {{ carrera.get_area_display }}</p>
+                            <p class="card-text"><strong>Descripción:</strong> {{ carrera.descripcion|truncatewords:20 }}</p>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    Creada: {{ carrera.fecha_creacion|date:"d/m/Y" }}
+                                </small>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger">
+                        <h6 class="alert-heading">Esta acción no se puede deshacer</h6>
+                        <p class="mb-0">
+                            Se eliminarán todos los módulos y contactos asociados a esta carrera.
+                        </p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'detalle_carrera' carrera.id %}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Confirmar Eliminación
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

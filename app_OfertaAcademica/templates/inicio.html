@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Oferta Académica{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-primary-custom text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">Oferta Académica CBTIS 128</h1>
+                <p class="lead">Descubre las carreras técnicas que te prepararán para el futuro profesional</p>
+                <a href="{% url 'ver_carreras' %}" class="btn btn-light btn-lg mt-3">
+                    Ver Carreras <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-graduation-cap display-1 text-warning"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Carreras Destacadas -->
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h2 class="text-primary-custom">Nuestras Carreras</h2>
+            <p class="lead">Explora nuestra oferta educativa</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        {% for carrera in carreras %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 card-hover">
+                <div class="card-body">
+                    <span class="badge area-badge bg-{% cycle 'primary' 'success' 'warning' 'info' %} float-end">
+                        {{ carrera.get_area_display }}
+                    </span>
+                    <h5 class="card-title">{{ carrera.titulo }}</h5>
+                    <p class="card-text">{{ carrera.descripcion|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'detalle_carrera' carrera.id %}" class="btn btn-primary-custom btn-sm">
+                        Ver Detalles
+                    </a>
+                    {% if carrera.plan_estudio_pdf %}
+                    <a href="{{ carrera.plan_estudio_pdf.url }}" class="btn btn-outline-secondary btn-sm" target="_blank">
+                        <i class="fas fa-download"></i> Plan de Estudios
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> No hay carreras disponibles en este momento.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Áreas de Estudio -->
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-12 mb-4">
+                <h3 class="text-primary-custom">Áreas de Estudio</h3>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-briefcase fa-3x text-primary mb-3"></i>
+                        <h5>Administrativa</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-microchip fa-3x text-success mb-3"></i>
+                        <h5>Tecnológica</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-heart fa-3x text-danger mb-3"></i>
+                        <h5>Salud</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-flask fa-3x text-warning mb-3"></i>
+                        <h5>Química</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+/* Estilos personalizados para el sistema de oferta académica */
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #3498db;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+}
+
+.bg-primary-custom {
+    background-color: var(--primary-color) !important;
+}
+
+.bg-secondary-custom {
+    background-color: var(--secondary-color) !important;
+}
+
+.text-primary-custom {
+    color: var(--primary-color) !important;
+}
+
+.btn-primary-custom {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+.btn-primary-custom:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+    color: white;
+}
+
+/* Efectos hover para tarjetas */
+.card-hover {
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-color: var(--accent-color);
+}
+
+/* Badges personalizados */
+.area-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.badge-administrativa {
+    background-color: #3498db !important;
+}
+
+.badge-tecnologica {
+    background-color: #2ecc71 !important;
+}
+
+.badge-salud {
+    background-color: #e74c3c !important;
+}
+
+.badge-quimica {
+    background-color: #f39c12 !important;
+}
+
+/* Navbar personalizado */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #3498db !important;
+}
+
+/* Footer personalizado */
+footer {
+    margin-top: auto;
+}
+
+/* Hero section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+/* Cards de carreras */
+.carrera-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.carrera-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Loading spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-in;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .card-hover:hover {
+        transform: none;
+    }
+}
+
+/* Estilos para formularios */
+.form-control:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* Tablas responsivas */
+.table-responsive table {
+    min-width: 600px;
+}
+
+/* Breadcrumb personalizado */
+.breadcrumb {
+    background-color: #f8f9fa;
+    border-radius: 0.375rem;
+}
+
+.breadcrumb-item a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.breadcrumb-item a:hover {
+    text-decoration: underline;
+}
+
+/* Alertas personalizadas */
+.alert {
+    border: none;
+    border-radius: 10px;
+}
+
+.alert-success {
+    background-color: #d1f2eb;
+    color: #27ae60;
+}
+
+.alert-warning {
+    background-color: #fef9e7;
+    color: #f39c12;
+}
+
+.alert-danger {
+    background-color: #fdedec;
+    color: #e74c3c;
+}
+
+.alert-info {
+    background-color: #e8f4fd;
+    color: #3498db;
+}

@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacto - Oferta Académica{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary-custom text-white">
+                    <h2 class="h4 mb-0"><i class="fas fa-envelope"></i> Solicitar Información</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">¿Interesado en alguna de nuestras carreras? Déjanos tus datos y nos pondremos en contacto contigo.</p>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.nombre.id_for_label }}" class="form-label">
+                                    <strong>Nombre Completo *</strong>
+                                </label>
+                                {{ form.nombre }}
+                                {% if form.nombre.errors %}
+                                <div class="alert alert-danger mt-1">
+                                    {{ form.nombre.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.email.id_for_label }}" class="form-label">
+                                    <strong>Email *</strong>
+                                </label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                <div class="alert alert-danger mt-1">
+                                    {{ form.email.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.telefono.id_for_label }}" class="form-label">
+                                    <strong>Teléfono *</strong>
+                                </label>
+                                {{ form.telefono }}
+                                {% if form.telefono.errors %}
+                                <div class="alert alert-danger mt-1">
+                                    {{ form.telefono.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.carrera_interes.id_for_label }}" class="form-label">
+                                    <strong>Carrera de Interés *</strong>
+                                </label>
+                                {{ form.carrera_interes }}
+                                {% if form.carrera_interes.errors %}
+                                <div class="alert alert-danger mt-1">
+                                    {{ form.carrera_interes.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.mensaje.id_for_label }}" class="form-label">
+                                <strong>Mensaje *</strong>
+                            </label>
+                            {{ form.mensaje }}
+                            {% if form.mensaje.errors %}
+                            <div class="alert alert-danger mt-1">
+                                {{ form.mensaje.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-custom btn-lg">
+                                <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle"></i> Información de Contacto</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><i class="fas fa-envelope text-primary"></i> <strong>Email:</strong><br>contacto@cbtis128.edu.mx</p>
+                            <p><i class="fas fa-phone text-primary"></i> <strong>Teléfono:</strong><br>(123) 456-7890</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><i class="fas fa-map-marker-alt text-primary"></i> <strong>Dirección:</strong><br>Av. Tecnológico #123, Col. Centro</p>
+                            <p><i class="fas fa-clock text-primary"></i> <strong>Horario:</strong><br>Lun-Vie: 8:00 - 15:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Aplicar clases Bootstrap a los campos del formulario
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.classList.add('form-control');
+        });
+        
+        // Preseleccionar carrera si viene en URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const carreraId = urlParams.get('carrera');
+        if (carreraId) {
+            document.getElementById('id_carrera_interes').value = carreraId;
+        }
+    });
+</script>
+{% endblock %}
